@@ -1219,3 +1219,81 @@
 @media (min-width: 992px) {
     .cta-banner .btn { margin-left: 8px; }
 }
+
+
+
+
+
+
+/*** Global mobile fixes ***/
+html, body { max-width: 100%; overflow-x: clip; }
+.container-fluid:not(.nav-bar) { overflow-x: clip; }
+img, video, iframe { max-width: 100%; height: auto; }
+
+.about-phone { letter-spacing: 2px; }
+
+@media (max-width: 991.98px) {
+
+    /* side animations become slide-up so nothing goes off screen */
+    .wow.fadeInLeft,
+    .wow.fadeInRight,
+    .wow.zoomInDown {
+        animation-name: fadeInUp !important;
+    }
+
+    /* remove decorative lines beside headings */
+    .sub-title::before,
+    .sub-title::after,
+    .section-title .sub-style::before,
+    .section-title .sub-style::after {
+        display: none;
+    }
+
+    /* text wraps inside the screen */
+    h1, h2, h3, h4, h5, p, a, span {
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+    }
+    h1.display-5 { font-size: 1.8rem; line-height: 1.3; }
+    h1.display-1 { font-size: 2.6rem; line-height: 1.2; }
+
+    /* About: images centered */
+    .about-section .about-images {
+        max-width: 480px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 767.98px) {
+
+    /* About: experience box on top, checklist below */
+    .about-stat,
+    .about-list {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+
+    .about-stat > .bg-light {
+        max-width: 220px;
+        margin: 0 auto;
+    }
+
+    .about-list p.h6 {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    /* phone icon and number on one line */
+    .about-call {
+        flex-wrap: nowrap !important;
+        align-items: center;
+    }
+    .about-phone {
+        letter-spacing: 0 !important;
+        font-size: 1.05rem !important;
+        white-space: nowrap;
+    }
+}
+
+
