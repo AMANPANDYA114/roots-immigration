@@ -905,3 +905,317 @@
     background: var(--bs-secondary) !important;
 }
 /*** copyright end ***/
+
+
+
+
+
+
+/*** Logo colors ***/
+:root {
+    --bs-primary: #0B2C72;
+    --bs-secondary: #E31B23;
+    --bs-primary-rgb: 11, 44, 114;
+    --bs-secondary-rgb: 227, 27, 35;
+}
+
+.bg-breadcrumb {
+    background: linear-gradient(rgba(11, 44, 114, 0.9), rgba(11, 44, 114, 0.8)), url(../img/breadcrumb.png);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+.counter-facts .counter .counter-icon { background: rgba(227, 27, 35, 0.5); }
+.counter-facts .counter .counter-icon:before { background: rgba(11, 44, 114, 0.5); }
+.features .feature-item::after { background: rgba(11, 44, 114, 0.1); }
+.country .country-item::after { background: rgba(11, 44, 114, 0.7); }
+.training .training-item:hover .training-inner .training-title-name { background: rgba(11, 44, 114, 0.5); }
+.contact .office .office-item:hover { box-shadow: 20px 20px 20px rgba(11, 44, 114, 0.3); }
+
+/*** Logo size ***/
+.navbar-light .navbar-brand img { max-height: 70px; width: auto; }
+
+/* .drawer-backdrop { display: none; } */
+
+/*** Mobile / tablet: sticky navbar + full-screen drawer ***/
+@media (max-width: 991.98px) {
+
+    .container-fluid.nav-bar {
+        position: sticky;
+        top: 0;
+        z-index: 1030;
+        background: var(--bs-white);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .navbar-light .navbar-brand img { max-height: 48px; }
+    .navbar.navbar-expand-lg .navbar-toggler { border-radius: 8px; }
+
+    .navbar .navbar-collapse {
+        display: flex !important;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        margin: 0;
+        padding: 0 24px 24px;
+        background: var(--bs-white);
+        border-top: 0;
+        overflow-y: auto;
+        z-index: 1050;
+        transform: translateX(100%);
+        visibility: hidden;
+        transition: transform .4s ease, visibility 0s linear .4s;
+    }
+
+    body.drawer-open .navbar .navbar-collapse {
+        transform: translateX(0);
+        visibility: visible;
+        transition: transform .4s ease, visibility 0s linear 0s;
+    }
+
+    body.drawer-open { overflow: hidden; }
+
+    .drawer-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 0;
+        margin-bottom: 10px;
+        border-bottom: 2px solid var(--bs-secondary);
+    }
+    .drawer-head img { max-height: 48px; width: auto; }
+    .drawer-close {
+        width: 44px;
+        height: 44px;
+        border: 1px solid var(--bs-primary);
+        border-radius: 50%;
+        background: transparent;
+        color: var(--bs-primary);
+        font-size: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: .3s;
+    }
+    .drawer-close:hover { background: var(--bs-secondary); border-color: var(--bs-secondary); color: #fff; }
+
+    .navbar-light .navbar-nav .nav-link,
+    .sticky-top .navbar-light .navbar-nav .nav-link {
+        padding: 16px 0;
+        margin: 0;
+        font-size: 19px;
+        color: var(--bs-primary) !important;
+        border-bottom: 1px solid #e6e9f0;
+    }
+    .navbar-light .navbar-nav .nav-link:hover,
+    .navbar-light .navbar-nav .nav-link.active { color: var(--bs-secondary) !important; }
+
+    .navbar .dropdown-menu {
+        position: static !important;
+        transform: none !important;
+        float: none;
+        border: 0;
+        padding: 0 0 0 16px;
+        background: transparent !important;
+    }
+    .navbar .dropdown-item { padding: 12px 0; font-size: 17px; color: var(--bs-primary); }
+
+    .drawer-actions { margin-top: 28px; }
+
+    /* .drawer-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        visibility: hidden;
+        z-index: 1040;
+        transition: opacity .4s ease, visibility 0s linear .4s;
+    } */
+    /* body.drawer-open .drawer-backdrop {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity .4s ease, visibility 0s linear 0s;
+    } */
+}
+
+
+
+
+@media (max-width: 991.98px) {
+
+    /* drawer content uses the full width */
+    .navbar .navbar-collapse {
+        align-items: stretch !important;
+        text-align: center;
+    }
+
+    /* header: logo at left, X at right corner, equal side space */
+    .navbar .navbar-collapse .drawer-head {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 0;
+    }
+    .navbar .navbar-collapse .drawer-head img {
+        height: 48px;
+        width: auto;
+        max-width: 65%;
+        object-fit: contain;
+    }
+    .navbar .navbar-collapse .drawer-close {
+        flex: 0 0 44px;
+    }
+
+    /* all links centered */
+    .navbar .navbar-collapse .navbar-nav {
+        width: 100%;
+        margin: 0 !important;
+        align-items: stretch;
+    }
+    .navbar .navbar-collapse .navbar-nav .nav-link,
+    .navbar .navbar-collapse .navbar-nav .nav-item {
+        width: 100%;
+        text-align: center;
+    }
+    .navbar .navbar-collapse .dropdown-menu {
+        padding: 0;
+        text-align: center;
+    }
+    .navbar .navbar-collapse .dropdown-item {
+        text-align: center;
+    }
+
+    /* search + Get A Quote centered */
+    .navbar .navbar-collapse .drawer-actions {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+
+
+
+
+
+
+
+
+/* Desktop logo size */
+.navbar-light .navbar-brand img {
+    max-height: 90px;   /* change this number to make it bigger or smaller */
+    height: 90px;
+    width: auto;
+}
+
+/* Mobile navbar logo + drawer logo */
+@media (max-width: 991.98px) {
+    .navbar-light .navbar-brand img {
+        max-height: 65px;   /* mobile navbar logo */
+        height: 65px;
+    }
+    .navbar .navbar-collapse .drawer-head img {
+        height: 70px;       /* logo inside the open drawer */
+        max-height: 70px;
+        max-width: 70%;
+    }
+}
+
+
+
+
+/* Keep logo size the same when scrolling (desktop) */
+.navbar .navbar-brand img.brand-logo,
+.sticky-top .navbar-light .navbar-brand img.brand-logo {
+    height: 90px !important;
+    max-height: 90px !important;
+    width: auto !important;
+}
+
+@media (max-width: 991.98px) {
+    /* Keep logo size the same when scrolling (mobile) */
+    .navbar .navbar-brand img.brand-logo,
+    .sticky-top .navbar-light .navbar-brand img.brand-logo {
+        height: 65px !important;
+        max-height: 65px !important;
+    }
+}
+
+
+@media (max-width: 991.98px) {
+
+    /* Navbar logo on mobile (also stays same on scroll) */
+    .navbar .navbar-brand img.brand-logo,
+    .sticky-top .navbar-light .navbar-brand img.brand-logo,
+    .navbar-light .navbar-brand img.brand-logo {
+        height: 85px !important;
+        max-height: 85px !important;
+        width: auto !important;
+        max-width: 230px;
+        object-fit: contain;
+    }
+
+    /* Make the navbar tighter so the big logo doesn't make it too tall */
+    .navbar.navbar-expand-lg {
+        padding-top: 6px !important;
+        padding-bottom: 6px !important;
+    }
+
+    /* Logo inside the open drawer */
+    .navbar .navbar-collapse .drawer-head img.drawer-logo {
+        height: 90px !important;
+        max-height: 90px !important;
+        width: auto !important;
+        max-width: 70%;
+        object-fit: contain;
+    }
+}
+
+
+/*** CTA Banner (same colors as footer) ***/
+/* Space below the CTA banner */
+.cta-banner {
+    margin-bottom: 80px;
+}
+
+@media (max-width: 991.98px) {
+    .cta-banner {
+        margin-bottom: 40px;
+    }
+}
+.cta-banner {
+   
+    background: var(--bs-primary);   /* same navy as the footer */
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cta-banner .cta-tag {
+    display: inline-block;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+/* Call button: white outline, turns red on hover like the footer links */
+.cta-banner .cta-call {
+    background: transparent;
+    color: var(--bs-white);
+    border: 2px solid var(--bs-white);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    transition: 0.5s;
+}
+
+.cta-banner .cta-call:hover {
+    background: var(--bs-secondary);
+    border-color: var(--bs-secondary);
+    color: var(--bs-white);
+}
+
+@media (min-width: 992px) {
+    .cta-banner .btn { margin-left: 8px; }
+}
