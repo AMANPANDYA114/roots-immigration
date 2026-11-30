@@ -1297,3 +1297,22 @@ img, video, iframe { max-width: 100%; height: auto; }
 }
 
 
+
+
+
+
+
+.footer-item .footer-email {
+    display: flex !important;
+    align-items: center;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+}
+
+.footer-item .footer-email i {
+    flex-shrink: 0 !important;
+}
+
+.footer-item .footer-email span {
+    white-space: nowrap !important;
+}
