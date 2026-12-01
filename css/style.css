@@ -1316,3 +1316,10 @@ img, video, iframe { max-width: 100%; height: auto; }
 .footer-item .footer-email span {
     white-space: nowrap !important;
 }
+
+
+
+.contact-page .contact-email {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
