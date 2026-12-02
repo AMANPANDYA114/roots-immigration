@@ -31,35 +31,32 @@
         </div>
     </div>
     <!-- Spinner End -->
-
-    <!-- Topbar Start -->
-    <div class="container-fluid bg-primary px-5 d-none d-lg-block">
-        <div class="row gx-0 align-items-center">
-            <div class="col-lg-5 text-center text-lg-start mb-lg-0">
-                <div class="d-flex">
-                    <a href="mailto:info@rootsimmigration.co.uk" class="text-muted me-4"><i class="fas fa-envelope text-secondary me-2"></i>info@rootsimmigration.co.uk</a>
-                    <a href="tel:+440000000000" class="text-muted me-0"><i class="fas fa-phone-alt text-secondary me-2"></i>+44 0000 000000</a>
-                </div>
+<!-- Topbar Start -->
+<div class="container-fluid bg-primary px-5 d-none d-lg-block">
+    <div class="row gx-0 align-items-center">
+        <div class="col-lg-5 text-center text-lg-start mb-lg-0">
+            <div class="d-flex">
+                <a href="#" id="topbarEmail" class="text-muted me-4">
+                    <i class="fas fa-envelope text-secondary me-2"></i><span id="topbarEmailText"></span>
+                </a>
+                <a href="#" id="topbarPhone" class="text-muted me-0">
+                    <i class="fas fa-phone-alt text-secondary me-2"></i><span id="topbarPhoneText"></span>
+                </a>
             </div>
-            <div class="col-lg-3 row-cols-1 text-center mb-2 mb-lg-0">
-                <div class="d-inline-flex align-items-center" style="height: 45px;">
-                    <a class="btn btn-sm btn-outline-light btn-square rounded-circle me-2" href="#" aria-label="Twitter"><i class="fab fa-twitter fw-normal text-secondary"></i></a>
-                    <a class="btn btn-sm btn-outline-light btn-square rounded-circle me-2" href="#" aria-label="Facebook"><i class="fab fa-facebook-f fw-normal text-secondary"></i></a>
-                    <a class="btn btn-sm btn-outline-light btn-square rounded-circle me-2" href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in fw-normal text-secondary"></i></a>
-                    <a class="btn btn-sm btn-outline-light btn-square rounded-circle me-2" href="#" aria-label="Instagram"><i class="fab fa-instagram fw-normal text-secondary"></i></a>
-                    <a class="btn btn-sm btn-outline-light btn-square rounded-circle" href="#" aria-label="YouTube"><i class="fab fa-youtube fw-normal text-secondary"></i></a>
-                </div>
-            </div>
-            <div class="col-lg-4 text-center text-lg-end">
-                <div class="d-inline-flex align-items-center" style="height: 45px;">
-                    <a href="contact.html" class="text-muted me-2"> Help</a><small> / </small>
-                    <a href="contact.html" class="text-muted mx-2"> Support</a><small> / </small>
-                    <a href="contact.html" class="text-muted ms-2"> Contact</a>
-                </div>
+        </div>
+        <div class="col-lg-3 row-cols-1 text-center mb-2 mb-lg-0">
+            <div class="d-inline-flex align-items-center" id="topbarSocials" style="height: 45px;"></div>
+        </div>
+        <div class="col-lg-4 text-center text-lg-end">
+            <div class="d-inline-flex align-items-center" style="height: 45px;">
+                <a href="#" class="text-muted me-2"> Help</a><small> / </small>
+                <a href="#" class="text-muted mx-2"> Support</a><small> / </small>
+                <a href="#" class="text-muted ms-2"> Contact</a>
             </div>
         </div>
     </div>
-    <!-- Topbar End -->
+</div>
+<!-- Topbar End -->
 
     <!-- Navbar Start -->
     <div class="container-fluid nav-bar p-0">
@@ -84,17 +81,7 @@
                     <a href="index.html" class="nav-item nav-link">Home</a>
                     <a href="about.html" class="nav-item nav-link">About</a>
                     <a href="service.html" class="nav-item nav-link active">Service</a>
-                    <!-- <div class="nav-item dropdown">
-                        <a href="#" class="nav-link" data-bs-toggle="dropdown"><span class="dropdown-toggle">Pages</span></a>
-                        <div class="dropdown-menu m-0">
-                            <a href="feature.html" class="dropdown-item">Feature</a>
-                            <a href="countries.html" class="dropdown-item">Countries</a>
-                            <a href="testimonial.html" class="dropdown-item">Testimonial</a>
-                            <a href="training.html" class="dropdown-item">Training</a>
-                            <a href="404.html" class="dropdown-item">404 Page</a>
-                        </div>
-                    </div> -->
-                      <a href="gallery.html" class="nav-item nav-link">Gallery</a>
+                    <a href="gallery.html" class="nav-item nav-link">Gallery</a>
                     <a href="contact.html" class="nav-item nav-link">Contact</a>
                 </div>
 
@@ -109,7 +96,7 @@
     <!-- Header Start -->
     <div class="container-fluid bg-breadcrumb">
         <div class="container text-center py-5" style="max-width: 900px;">
-            <h1 class="text-white display-3 mb-4 wow fadeInDown" data-wow-delay="0.1s">Our Services</h1>
+            <h1 class="text-white display-3 mb-4 wow fadeInDown" data-wow-delay="0.1s" id="svcPageTitle"></h1>
             <ol class="breadcrumb justify-content-center text-white mb-0 wow fadeInDown" data-wow-delay="0.3s">
                 <li class="breadcrumb-item"><a href="index.html" class="text-white">Home</a></li>
                 <li class="breadcrumb-item"><a href="#" class="text-white">Pages</a></li>
@@ -119,416 +106,71 @@
     </div>
     <!-- Header End -->
 
-<!-- Services Start -->
+    <!-- Services Start (all content comes from Sanity via js/sanityapi.js) -->
     <div class="container-fluid service overflow-hidden py-5">
         <div class="container py-5">
-            <div class="section-title text-center mb-5 wow fadeInUp" data-wow-delay="0.1s">
+            <div class="section-title text-center mb-5">
                 <div class="sub-style">
-                    <h5 class="sub-title text-primary px-3">UK Visa Services</h5>
+                    <h5 class="sub-title text-primary px-3" id="svcVisaSubtitle"></h5>
                 </div>
-                <h2 class="display-5 mb-4">Expert Help With Every UK Visa Type</h2>
-                <p class="mb-0">Whether you want to study, work, join family or visit the UK, our consultants guide you through each step and check your documents before you apply.</p>
+                <h2 class="display-5 mb-4" id="svcVisaHeading"></h2>
+                <p class="mb-0" id="svcVisaDescription"></p>
             </div>
-            <div class="row g-4">
-                <div class="col-lg-6 col-xl-4 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="service-item">
-                        <div class="service-inner">
-                            <div class="service-img">
-                                <img src="img/service-1.jpg" class="img-fluid w-100 rounded" alt="UK Student Visa guidance">
-                            </div>
-                            <div class="service-title">
-                                <div class="service-title-name">
-                                    <div class="bg-primary text-center rounded p-3 mx-5 mb-4">
-                                        <a href="contact.html" class="h4 text-white mb-0">Student Visa</a>
-                                    </div>
-                                    <a class="btn bg-light text-secondary rounded-pill py-3 px-5 mb-4" href="contact.html">Explore More</a>
-                                </div>
-                                <div class="service-content pb-4">
-                                    <a href="contact.html"><h4 class="text-white mb-4 py-3">Student Visa</h4></a>
-                                    <div class="px-4">
-                                        <p class="mb-4">University and course selection, CAS and application support, and financial and document checks for UK study.</p>
-                                        <a class="btn btn-primary border-secondary rounded-pill text-white py-3 px-5" href="contact.html">Explore More</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-6 col-xl-4 wow fadeInUp" data-wow-delay="0.3s">
-                    <div class="service-item">
-                        <div class="service-inner">
-                            <div class="service-img">
-                                <img src="img/service-2.jpg" class="img-fluid w-100 rounded" alt="UK Skilled Worker Visa guidance">
-                            </div>
-                            <div class="service-title">
-                                <div class="service-title-name">
-                                    <div class="bg-primary text-center rounded p-3 mx-5 mb-4">
-                                        <a href="contact.html" class="h4 text-white mb-0">Skilled Worker Visa</a>
-                                    </div>
-                                    <a class="btn bg-light text-secondary rounded-pill py-3 px-5 mb-4" href="contact.html">Explore More</a>
-                                </div>
-                                <div class="service-content pb-4">
-                                    <a href="contact.html"><h4 class="text-white mb-4 py-3">Skilled Worker Visa</h4></a>
-                                    <div class="px-4">
-                                        <p class="mb-4">Eligibility checks and application support for people with a UK job offer from a licensed sponsor.</p>
-                                        <a class="btn btn-primary border-secondary rounded-pill text-white py-3 px-5" href="contact.html">Explore More</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-6 col-xl-4 wow fadeInUp" data-wow-delay="0.5s">
-                    <div class="service-item">
-                        <div class="service-inner">
-                            <div class="service-img">
-                                <img src="img/service-3.jpg" class="img-fluid w-100 rounded" alt="UK Family Visa guidance">
-                            </div>
-                            <div class="service-title">
-                                <div class="service-title-name">
-                                    <div class="bg-primary text-center rounded p-3 mx-5 mb-4">
-                                        <a href="contact.html" class="h4 text-white mb-0">Family Visa</a>
-                                    </div>
-                                    <a class="btn bg-light text-secondary rounded-pill py-3 px-5 mb-4" href="contact.html">Explore More</a>
-                                </div>
-                                <div class="service-content pb-4">
-                                    <a href="contact.html"><h4 class="text-white mb-4 py-3">Family Visa</h4></a>
-                                    <div class="px-4">
-                                        <p class="mb-4">Help for spouses, partners and children joining family in the UK, with clear guidance on the evidence needed.</p>
-                                        <a class="btn btn-primary border-secondary rounded-pill text-white py-3 px-5" href="contact.html">Explore More</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-6 col-xl-4 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="service-item">
-                        <div class="service-inner">
-                            <div class="service-img">
-                                <img src="img/service-1.jpg" class="img-fluid w-100 rounded" alt="UK Visitor Visa guidance">
-                            </div>
-                            <div class="service-title">
-                                <div class="service-title-name">
-                                    <div class="bg-primary text-center rounded p-3 mx-5 mb-4">
-                                        <a href="contact.html" class="h4 text-white mb-0">Visitor Visa</a>
-                                    </div>
-                                    <a class="btn bg-light text-secondary rounded-pill py-3 px-5 mb-4" href="contact.html">Explore More</a>
-                                </div>
-                                <div class="service-content pb-4">
-                                    <a href="contact.html"><h4 class="text-white mb-4 py-3">Visitor Visa</h4></a>
-                                    <div class="px-4">
-                                        <p class="mb-4">Application support for tourism, family visits and short business trips to the UK.</p>
-                                        <a class="btn btn-primary border-secondary rounded-pill text-white py-3 px-5" href="contact.html">Explore More</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-6 col-xl-4 wow fadeInUp" data-wow-delay="0.3s">
-                    <div class="service-item">
-                        <div class="service-inner">
-                            <div class="service-img">
-                                <img src="img/service-2.jpg" class="img-fluid w-100 rounded" alt="UK Graduate Visa guidance">
-                            </div>
-                            <div class="service-title">
-                                <div class="service-title-name">
-                                    <div class="bg-primary text-center rounded p-3 mx-5 mb-4">
-                                        <a href="contact.html" class="h4 text-white mb-0">Graduate Visa</a>
-                                    </div>
-                                    <a class="btn bg-light text-secondary rounded-pill py-3 px-5 mb-4" href="contact.html">Explore More</a>
-                                </div>
-                                <div class="service-content pb-4">
-                                    <a href="contact.html"><h4 class="text-white mb-4 py-3">Graduate Visa</h4></a>
-                                    <div class="px-4">
-                                        <p class="mb-4">Support for international students who want to stay and work in the UK after finishing their degree.</p>
-                                        <a class="btn btn-primary border-secondary rounded-pill text-white py-3 px-5" href="contact.html">Explore More</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-6 col-xl-4 wow fadeInUp" data-wow-delay="0.5s">
-                    <div class="service-item">
-                        <div class="service-inner">
-                            <div class="service-img">
-                                <img src="img/service-3.jpg" class="img-fluid w-100 rounded" alt="UK Extension &amp; Settlement guidance">
-                            </div>
-                            <div class="service-title">
-                                <div class="service-title-name">
-                                    <div class="bg-primary text-center rounded p-3 mx-5 mb-4">
-                                        <a href="contact.html" class="h4 text-white mb-0">Extension &amp; Settlement</a>
-                                    </div>
-                                    <a class="btn bg-light text-secondary rounded-pill py-3 px-5 mb-4" href="contact.html">Explore More</a>
-                                </div>
-                                <div class="service-content pb-4">
-                                    <a href="contact.html"><h4 class="text-white mb-4 py-3">Extension &amp; Settlement</h4></a>
-                                    <div class="px-4">
-                                        <p class="mb-4">Visa extensions, switching routes and applications for indefinite leave to remain or settlement.</p>
-                                        <a class="btn btn-primary border-secondary rounded-pill text-white py-3 px-5" href="contact.html">Explore More</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <div class="row g-4" id="svcVisaGrid"></div>
         </div>
     </div>
     <!-- Services End -->
 
-<!-- Counter Facts Start -->
+    <!-- Counter Facts Start -->
     <div class="container-fluid counter-facts py-5">
         <div class="container py-5">
-            <div class="row g-4">
-                <div class="col-12 col-sm-6 col-md-6 col-xl-3 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="counter">
-                        <div class="counter-icon"><i class="fas fa-passport"></i></div>
-                        <div class="counter-content">
-                            <h3>Visa Services</h3>
-                            <div class="d-flex align-items-center justify-content-center">
-                                <span class="counter-value" data-toggle="counter-up">6</span>
-                                <h4 class="text-secondary mb-0" style="font-weight: 600; font-size: 25px;">+</h4>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-6 col-xl-3 wow fadeInUp" data-wow-delay="0.3s">
-                    <div class="counter">
-                        <div class="counter-icon"><i class="fas fa-globe-europe"></i></div>
-                        <div class="counter-content">
-                            <h3>Countries</h3>
-                            <div class="d-flex align-items-center justify-content-center">
-                                <span class="counter-value" data-toggle="counter-up">2</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-6 col-xl-3 wow fadeInUp" data-wow-delay="0.5s">
-                    <div class="counter">
-                        <div class="counter-icon"><i class="fas fa-graduation-cap"></i></div>
-                        <div class="counter-content">
-                            <h3>Test Courses</h3>
-                            <div class="d-flex align-items-center justify-content-center">
-                                <span class="counter-value" data-toggle="counter-up">4</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-md-6 col-xl-3 wow fadeInUp" data-wow-delay="0.7s">
-                    <div class="counter">
-                        <div class="counter-icon"><i class="fas fa-building"></i></div>
-                        <div class="counter-content">
-                            <h3>Offices</h3>
-                            <div class="d-flex align-items-center justify-content-center">
-                                <span class="counter-value" data-toggle="counter-up">2</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <div class="row g-4" id="svcStatsRow"></div>
         </div>
     </div>
     <!-- Counter Facts End -->
 
-<!-- Countries We Offer Start -->
+    <!-- Countries We Offer Start -->
     <div class="container-fluid country overflow-hidden py-5">
         <div class="container">
-            <div class="section-title text-center wow fadeInUp" data-wow-delay="0.1s" style="margin-bottom: 70px;">
+            <div class="section-title text-center" style="margin-bottom: 70px;">
                 <div class="sub-style">
-                    <h5 class="sub-title text-primary px-3">COUNTRIES WE OFFER</h5>
+                    <h5 class="sub-title text-primary px-3" id="svcCountriesSubtitle"></h5>
                 </div>
-                <h2 class="display-5 mb-4">Immigration and Study Abroad Support in the UK and India</h2>
-                <p class="mb-0">Our consultants guide you through the visa routes, study options and documents you need, with our UK office in Kingston upon Hull and our India office in Gurdaspur, Punjab, coming soon.</p>
+                <h2 class="display-5 mb-4" id="svcCountriesHeading"></h2>
+                <p class="mb-0" id="svcCountriesDescription"></p>
             </div>
-            <div class="row g-4 text-center justify-content-center">
-                <div class="col-lg-6 col-xl-4 mb-5 mb-lg-0 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="country-item">
-                        <div class="rounded overflow-hidden"><img src="img/country-1.jpg" class="img-fluid w-100 rounded" alt="UK immigration and student visa services"></div>
-                        <div class="country-flag"><img src="https://flagcdn.com/w160/gb.png" class="img-fluid rounded-circle" style="width:90px;height:90px;object-fit:cover;" alt="United Kingdom flag"></div>
-                        <div class="country-name"><a href="contact.html" class="text-white fs-4">United Kingdom</a></div>
-                    </div>
-                </div>
-                <div class="col-lg-6 col-xl-4 mb-5 mb-lg-0 wow fadeInUp" data-wow-delay="0.3s">
-                    <div class="country-item">
-                        <div class="rounded overflow-hidden"><img src="img/country-2.jpg" class="img-fluid w-100 rounded" alt="India immigration and visa services"></div>
-                        <div class="country-flag"><img src="img/india.jpg" class="img-fluid rounded-circle" alt="India flag"></div>
-                        <div class="country-name"><a href="contact.html" class="text-white fs-4">India</a></div>
-                    </div>
-                </div>
-                <div class="col-12">
-                    <a class="btn btn-primary border-secondary rounded-pill py-3 px-5 wow fadeInUp" data-wow-delay="0.1s" href="contact.html">Contact Us</a>
+            <div class="row g-4 text-center justify-content-center" id="svcCountriesRow">
+                <div class="col-12" id="svcCountriesBtnCol">
+                    <a class="btn btn-primary border-secondary rounded-pill py-3 px-5 d-none" href="#" id="svcCountriesBtn"></a>
                 </div>
             </div>
         </div>
     </div>
     <!-- Countries We Offer End -->
 
-<!-- Training Start -->
+    <!-- Training Start -->
     <div class="container-fluid training bg-light overflow-hidden py-5">
         <div class="container py-5">
-            <div class="section-title text-center mb-5 wow fadeInUp" data-wow-delay="0.1s">
+            <div class="section-title text-center mb-5">
                 <div class="sub-style">
-                    <h5 class="sub-title text-primary px-3">CHECK OUR TRAINING</h5>
+                    <h5 class="sub-title text-primary px-3" id="svcTrainingSubtitle"></h5>
                 </div>
-                <h2 class="display-5 mb-4">English Test Coaching with Roots Immigration and Education Services</h2>
-                <p class="mb-0">Prepare for the English tests needed for UK study and visa applications. Our trainers help you build your skills, practise with mock tests and walk into the exam with confidence.</p>
+                <h2 class="display-5 mb-4" id="svcTrainingHeading"></h2>
+                <p class="mb-0" id="svcTrainingDescription"></p>
             </div>
-            <div class="row g-4">
-                <div class="col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="training-item">
-                        <div class="training-inner">
-                            <img src="img/training-1.jpg" class="img-fluid w-100 rounded" alt="IELTS coaching">
-                            <div class="training-title-name">
-                                <a href="contact.html" class="h4 text-white mb-0">IELTS</a>
-                                <a href="contact.html" class="h4 text-white mb-0">Coaching</a>
-                            </div>
-                        </div>
-                        <div class="training-content bg-secondary rounded-bottom p-4">
-                            <a href="contact.html"><h4 class="text-white">IELTS Coaching</h4></a>
-                            <p class="text-white-50">Listening, reading, writing and speaking practice with mock tests and personal feedback.</p>
-                            <a class="btn btn-secondary rounded-pill text-white p-0" href="contact.html">Read More <i class="fa fa-arrow-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="0.3s">
-                    <div class="training-item">
-                        <div class="training-inner">
-                            <img src="img/training-2.jpg" class="img-fluid w-100 rounded" alt="TOEFL coaching">
-                            <div class="training-title-name">
-                                <a href="contact.html" class="h4 text-white mb-0">TOEFL</a>
-                                <a href="contact.html" class="h4 text-white mb-0">Coaching</a>
-                            </div>
-                        </div>
-                        <div class="training-content bg-secondary rounded-bottom p-4">
-                            <a href="contact.html"><h4 class="text-white">TOEFL Coaching</h4></a>
-                            <p class="text-white-50">Test strategies and timed practice to build your academic English skills.</p>
-                            <a class="btn btn-secondary rounded-pill text-white p-0" href="contact.html">Read More <i class="fa fa-arrow-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="0.5s">
-                    <div class="training-item">
-                        <div class="training-inner">
-                            <img src="img/training-3.jpg" class="img-fluid w-100 rounded" alt="PTE coaching">
-                            <div class="training-title-name">
-                                <a href="contact.html" class="h4 text-white mb-0">PTE</a>
-                                <a href="contact.html" class="h4 text-white mb-0">Coaching</a>
-                            </div>
-                        </div>
-                        <div class="training-content bg-secondary rounded-bottom p-4">
-                            <a href="contact.html"><h4 class="text-white">PTE Coaching</h4></a>
-                            <p class="text-white-50">Computer-based practice and clear guidance on every PTE question type.</p>
-                            <a class="btn btn-secondary rounded-pill text-white p-0" href="contact.html">Read More <i class="fa fa-arrow-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="0.7s">
-                    <div class="training-item">
-                        <div class="training-inner">
-                            <img src="img/training-4.jpg" class="img-fluid w-100 rounded" alt="OET coaching">
-                            <div class="training-title-name">
-                                <a href="contact.html" class="h4 text-white mb-0">OET</a>
-                                <a href="contact.html" class="h4 text-white mb-0">Coaching</a>
-                            </div>
-                        </div>
-                        <div class="training-content bg-secondary rounded-bottom p-4">
-                            <a href="contact.html"><h4 class="text-white">OET Coaching</h4></a>
-                            <p class="text-white-50">English training for nurses, doctors and other healthcare professionals.</p>
-                            <a class="btn btn-secondary rounded-pill text-white p-0" href="contact.html">Read More <i class="fa fa-arrow-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 text-center">
-                    <a class="btn btn-primary border-secondary rounded-pill py-3 px-5 wow fadeInUp" data-wow-delay="0.1s" href="contact.html">Book a Free Demo Class</a>
+            <div class="row g-4" id="svcTrainingRow">
+                <div class="col-12 text-center" id="svcTrainingBtnCol">
+                    <a class="btn btn-primary border-secondary rounded-pill py-3 px-5 d-none" href="#" id="svcTrainingBtn"></a>
                 </div>
             </div>
         </div>
     </div>
     <!-- Training End -->
 
-<!-- Footer Start -->
+    <!-- Footer Start (loaded from Sanity via js/sanityapi.js) -->
     <div class="container-fluid footer py-5 wow fadeIn" data-wow-delay="0.2s">
         <div class="container py-5">
-            <div class="row g-5">
-
-                <div class="col-md-6 col-lg-6 col-xl-3">
-                    <div class="footer-item d-flex flex-column">
-                        <h4 class="text-secondary mb-4">Contact Info</h4>
-                        <a href="#"><i class="fa fa-map-marker-alt me-2"></i> Kingston upon Hull, United Kingdom</a>
-                        <a href="#"><i class="fa fa-map-marker-alt me-2"></i> Gurdaspur, Punjab, India (Coming Soon)</a>
-                        <a href="mailto:info@rootsimmigration.co.uk" class="footer-email d-flex align-items-center flex-nowrap">
-                            <i class="fas fa-envelope me-2 flex-shrink-0"></i>
-                            <span>info@rootsimmigration.co.uk</span>
-                        </a>
-                        <a href="tel:+440000000000"><i class="fas fa-phone me-2"></i> +44 0000 000000</a>
-                        <a href="https://wa.me/440000000000" class="mb-3"><i class="fab fa-whatsapp me-2"></i> +44 0000 000000</a>
-                        <div class="d-flex align-items-center">
-                            <i class="fas fa-share fa-2x text-secondary me-2"></i>
-                            <a class="btn mx-1" href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                            <a class="btn mx-1" href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                            <a class="btn mx-1" href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                            <a class="btn mx-1" href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-6 col-xl-3">
-                    <div class="footer-item d-flex flex-column">
-                        <h4 class="text-secondary mb-4">Opening Time</h4>
-                        <div class="mb-3">
-                            <h6 class="text-muted mb-0">Mon - Friday:</h6>
-                            <p class="text-white mb-0">09.00 am to 06.00 pm</p>
-                        </div>
-                        <div class="mb-3">
-                            <h6 class="text-muted mb-0">Saturday:</h6>
-                            <p class="text-white mb-0">10.00 am to 04.00 pm</p>
-                        </div>
-                        <div class="mb-3">
-                            <h6 class="text-muted mb-0">Sunday:</h6>
-                            <p class="text-white mb-0">Closed</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-6 col-xl-3">
-                    <div class="footer-item d-flex flex-column">
-                        <h4 class="text-secondary mb-4">Our Services</h4>
-                        <a href="service.html"><i class="fas fa-angle-right me-2"></i> Student Visa</a>
-                        <a href="service.html"><i class="fas fa-angle-right me-2"></i> Skilled Worker Visa</a>
-                        <a href="service.html"><i class="fas fa-angle-right me-2"></i> Family Visa</a>
-                        <a href="service.html"><i class="fas fa-angle-right me-2"></i> Visitor Visa</a>
-                        <a href="service.html"><i class="fas fa-angle-right me-2"></i> Study Abroad Counselling</a>
-                        <a href="training.html"><i class="fas fa-angle-right me-2"></i> IELTS / PTE Coaching</a>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-6 col-xl-3">
-                    <div class="footer-item">
-                        <h4 class="text-secondary mb-4">Newsletter</h4>
-                        <p class="text-white mb-3">Get visa updates, study abroad news and helpful tips from Roots Immigration and Education Services. Your Dream. Our Support.</p>
-                        <div class="position-relative mx-auto rounded-pill">
-                            <input class="form-control border-0 rounded-pill w-100 py-3 ps-4 pe-5" type="email" placeholder="Enter your email">
-                            <button type="button" class="btn btn-primary rounded-pill position-absolute top-0 end-0 py-2 mt-2 me-2">Sign Up</button>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+            <div class="row g-5" id="footerRow"></div>
         </div>
     </div>
     <!-- Footer End -->
@@ -554,7 +196,7 @@
     <!-- Copyright End -->
 
     <!-- Back to Top -->
-    <a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="fa fa-arrow-up"></i></a>
+   
 
     <!-- JavaScript Libraries -->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
@@ -568,6 +210,10 @@
     <!-- Template Javascript -->
     <script src="js/main.js"></script>
     <script src="js/mobile-nav.js"></script>
+     <script src="js/aichat.js" defer></script>
+
+    <!-- Sanity API (services page + footer) -->
+    <script src="js/sanityapi.js"></script>
 </body>
 
 </html>
