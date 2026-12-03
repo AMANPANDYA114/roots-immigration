@@ -56,7 +56,15 @@
         footer: '*[_type == "footer" && isActive != false][0]',
         about: '*[_type == "about" && isActive != false][0]{ ..., "imageUrl": image.asset->url }',
         servicesPage: '*[_type == "servicesPage" && isActive != false][0]',
-            contactPage: '*[_type == "contactPage" && isActive != false][0]'
+        homeServices: '*[_type == "sectionFourUkVisaServicesSectionHomepage" && isActive != false][0]{ ..., services[]{ ..., "imageUrl": image.asset->url } }' ,  // NEW
+            contactPage: '*[_type == "contactPage" && isActive != false][0]',
+            homeTraining: '*[_type == "homepageTrainingSectionSeven" && isActive != false][0]{ ..., trainings[]{ ..., "imageUrl": image.asset->url } }' ,  // NEW
+            heroCarousel: '*[_type == "homepageherotopslidimgimage" && isActive != false][0]'  , // NEW
+          homeAbout: '*[_type == "homepagesectiontwoabout" && isActive != false][0]{ ..., "img1": images.firstImage.asset->url, "img2": images.secondImage.asset->url }' ,
+          homeCounters: '*[_type == "sectionThreeVisaProcessCounterHomepage" && isActive != false][0]' ,  // NEW
+          homeCta: '*[_type == "homepageCtaSectionEight" && isActive != false][0]' ,   // NEW
+          homeCountries: '*[_type == "sectionSixCountriesHomepage" && isActive != false][0]{ ..., countries[]{ ..., "bgUrl": backgroundImage.asset->url, "flagUrl": flagImage.asset->url } }' ,
+          homeWhyUs: '*[_type == "sectionFiveWhyChooseUsHomepage" && isActive != false][0]'   // NEW   // NEW
     };
 
     /* ------------------------------------------------------------------
@@ -425,22 +433,27 @@ function setLink(id, text, href) {
         if (text) el.classList.remove('d-none'); 
 }
 
-function pickFallback(prefix, i, count) {
-    return prefix + ((i % count) + 1) + '.jpg';   // e.g. img/service-1.jpg
-}
 
+
+/* ------------------------------------------------------------------
+ * SERVICES PAGE (works on pages that have <div id="svcVisaGrid">)
+ * ------------------------------------------------------------------ */
 function initServicesPage() {
     if (!document.getElementById('svcVisaGrid')) return;   // not the services page
 
     sanityFetch(QUERIES.servicesPage).then(function (p) {
-        if (!p) return;   // nothing in Sanity -> keep static content
+        if (!p) return;   // nothing in Sanity
         setText('svcPageTitle', p.pageTitle);
         renderVisaServices(p.visaServicesSection || {});
         renderStats(p.statistics);
         renderCountries(p.countriesSection || {});
         renderTraining(p.trainingSection || {});
+
+        try {
+            if (typeof WOW !== 'undefined') new WOW({ live: false }).init();
+        } catch (e) { /* animation is optional */ }
     }).catch(function (err) {
-        console.error('Services page load failed, keeping static content.', err);
+        console.error('Services page load failed.', err);
     });
 }
 
@@ -450,21 +463,26 @@ function renderVisaServices(s) {
     setText('svcVisaDescription', s.description);
 
     var grid = document.getElementById('svcVisaGrid');
-    if (!grid || !s.services || !s.services.length) return;   // keep static cards
+    if (!grid || !s.services || !s.services.length) return;
 
     var html = '';
     s.services.forEach(function (it, i) {
-        var name = esc(clean(it.serviceName));
+        var title = clean(it.serviceName);
+        if (!title) return;
+        var name = esc(title);
         var link = esc(clean(it.link) || 'contact.html');
         var btn = esc(clean(it.buttonText) || 'Explore More');
-        var img = imageUrl(it.image) || pickFallback('img/service-', i, 3);
-        var img = imageUrl(it.image);   // visa services
-var img = imageUrl(c.image);    // countries
-var img = imageUrl(c.image);    // training
-        var alt = esc(clean(it.alt) || clean(it.serviceName));
+        var src = it.imageUrl || imageUrl(it.image);
+        var alt = esc(clean(it.alt) || title);
+        var delay = ((i % 3) * 0.2 + 0.1).toFixed(1) + 's';
+
+        console.log(title + ' image URL:', src);   // remove once working
+
         html +=
-            '<div class="col-lg-6 col-xl-4"><div class="service-item"><div class="service-inner">' +
-                '<div class="service-img"><img src="' + esc(img) + '" class="img-fluid w-100 rounded" alt="' + alt + '"></div>' +
+            '<div class="col-lg-6 col-xl-4 wow fadeInUp" data-wow-delay="' + delay + '"><div class="service-item"><div class="service-inner">' +
+                '<div class="service-img">' +
+                    (src ? '<img src="' + esc(src) + '" class="img-fluid w-100 rounded" alt="' + alt + '">' : '') +
+                '</div>' +
                 '<div class="service-title">' +
                     '<div class="service-title-name">' +
                         '<div class="bg-primary text-center rounded p-3 mx-5 mb-4"><a href="' + link + '" class="h4 text-white mb-0">' + name + '</a></div>' +
@@ -483,12 +501,13 @@ var img = imageUrl(c.image);    // training
 
 function renderStats(stats) {
     var row = document.getElementById('svcStatsRow');
-    if (!row || !stats || !stats.length) return;   // keep static counters
+    if (!row || !stats || !stats.length) return;
 
     var html = '';
-    stats.forEach(function (st) {
+    stats.forEach(function (st, i) {
+        var delay = (i * 0.2 + 0.1).toFixed(1) + 's';
         html +=
-            '<div class="col-12 col-sm-6 col-md-6 col-xl-3"><div class="counter">' +
+            '<div class="col-12 col-sm-6 col-md-6 col-xl-3 wow fadeInUp" data-wow-delay="' + delay + '"><div class="counter">' +
                 '<div class="counter-icon"><i class="' + esc(clean(st.icon) || 'fas fa-star') + '"></i></div>' +
                 '<div class="counter-content"><h3>' + esc(clean(st.title)) + '</h3>' +
                     '<div class="d-flex align-items-center justify-content-center">' +
@@ -500,12 +519,11 @@ function renderStats(stats) {
     });
     row.innerHTML = html;
 
-    // Re-run the counter animation on the new numbers (safe if plugin is missing)
     try {
         if (window.jQuery && jQuery.fn.counterUp) {
             jQuery('#svcStatsRow [data-toggle="counter-up"]').counterUp({ delay: 10, time: 2000 });
         }
-    } catch (e) { /* numbers are already visible, animation is optional */ }
+    } catch (e) { /* numbers are already visible */ }
 }
 
 function renderCountries(s) {
@@ -516,17 +534,23 @@ function renderCountries(s) {
 
     var row = document.getElementById('svcCountriesRow');
     var btnCol = document.getElementById('svcCountriesBtnCol');
-    if (!row || !btnCol || !s.countries || !s.countries.length) return;   // keep static cards
+    if (!row || !btnCol || !s.countries || !s.countries.length) return;
 
     var html = '';
     s.countries.forEach(function (c, i) {
-        var name = esc(clean(c.countryName));
+        var title = clean(c.countryName);
+        if (!title) return;
+        var name = esc(title);
         var link = esc(clean(c.link) || 'contact.html');
-        var img = imageUrl(c.image) || pickFallback('img/country-', i, 2);
-        var flag = imageUrl(c.flag) || clean(c.flagUrl) || '';
+        var bg = c.imageUrl || imageUrl(c.image);
+        var flag = c.flagImgUrl || imageUrl(c.flag) || clean(c.flagUrl);   // uploaded flag first, then URL
+        var delay = (i * 0.2 + 0.1).toFixed(1) + 's';
+
+        console.log(title + ' image URLs:', bg, flag);   // remove once working
+
         html +=
-            '<div class="col-lg-6 col-xl-4 mb-5 mb-lg-0" data-card><div class="country-item">' +
-                '<div class="rounded overflow-hidden"><img src="' + esc(img) + '" class="img-fluid w-100 rounded" alt="' + esc(clean(c.alt) || clean(c.countryName)) + '"></div>' +
+            '<div class="col-lg-6 col-xl-4 mb-5 mb-lg-0 wow fadeInUp" data-wow-delay="' + delay + '" data-card><div class="country-item">' +
+                (bg ? '<div class="rounded overflow-hidden"><img src="' + esc(bg) + '" class="img-fluid w-100 rounded" alt="' + esc(clean(c.alt) || title) + '"></div>' : '') +
                 (flag ? '<div class="country-flag"><img src="' + esc(flag) + '" class="img-fluid rounded-circle" style="width:90px;height:90px;object-fit:cover;" alt="' + name + ' flag"></div>' : '') +
                 '<div class="country-name"><a href="' + link + '" class="text-white fs-4">' + name + '</a></div>' +
             '</div></div>';
@@ -544,19 +568,25 @@ function renderTraining(s) {
 
     var row = document.getElementById('svcTrainingRow');
     var btnCol = document.getElementById('svcTrainingBtnCol');
-    if (!row || !btnCol || !s.courses || !s.courses.length) return;   // keep static cards
+    if (!row || !btnCol || !s.courses || !s.courses.length) return;
 
     var html = '';
     s.courses.forEach(function (c, i) {
-        var name = esc(clean(c.courseName));
-        var shortName = esc(clean(c.shortName) || clean(c.courseName).replace(/\s*coaching\s*$/i, ''));
+        var title = clean(c.courseName);
+        if (!title) return;
+        var name = esc(title);
+        var shortName = esc(clean(c.shortName) || title.replace(/\s*coaching\s*$/i, ''));
         var link = esc(clean(c.link) || 'contact.html');
         var linkText = esc(clean(c.linkText) || 'Read More');
-        var img = imageUrl(c.image) || pickFallback('img/training-', i, 4);
+        var src = c.imageUrl || imageUrl(c.image);
+        var delay = (i * 0.2 + 0.1).toFixed(1) + 's';
+
+        console.log(title + ' image URL:', src);   // remove once working
+
         html +=
-            '<div class="col-lg-6 col-xl-3" data-card><div class="training-item">' +
+            '<div class="col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="' + delay + '" data-card><div class="training-item">' +
                 '<div class="training-inner">' +
-                    '<img src="' + esc(img) + '" class="img-fluid w-100 rounded" alt="' + esc(clean(c.alt) || clean(c.courseName)) + '">' +
+                    (src ? '<img src="' + esc(src) + '" class="img-fluid w-100 rounded" alt="' + esc(clean(c.alt) || title) + '">' : '') +
                     '<div class="training-title-name">' +
                         '<a href="' + link + '" class="h4 text-white mb-0">' + shortName + '</a>' +
                         '<a href="' + link + '" class="h4 text-white mb-0">Coaching</a>' +
@@ -573,6 +603,154 @@ function renderTraining(s) {
     Array.prototype.forEach.call(row.querySelectorAll('[data-card]'), function (el) { el.remove(); });
     btnCol.insertAdjacentHTML('beforebegin', html);
 }
+// function pickFallback(prefix, i, count) {
+//     return prefix + ((i % count) + 1) + '.jpg';   // e.g. img/service-1.jpg
+// }
+
+// function initServicesPage() {
+//     if (!document.getElementById('svcVisaGrid')) return;   // not the services page
+
+//     sanityFetch(QUERIES.servicesPage).then(function (p) {
+//         if (!p) return;   // nothing in Sanity -> keep static content
+//         setText('svcPageTitle', p.pageTitle);
+//         renderVisaServices(p.visaServicesSection || {});
+//         renderStats(p.statistics);
+//         renderCountries(p.countriesSection || {});
+//         renderTraining(p.trainingSection || {});
+//     }).catch(function (err) {
+//         console.error('Services page load failed, keeping static content.', err);
+//     });
+// }
+
+// function renderVisaServices(s) {
+//     setText('svcVisaSubtitle', s.subtitle);
+//     setText('svcVisaHeading', s.heading);
+//     setText('svcVisaDescription', s.description);
+
+//     var grid = document.getElementById('svcVisaGrid');
+//     if (!grid || !s.services || !s.services.length) return;   // keep static cards
+
+//     var html = '';
+//     s.services.forEach(function (it, i) {
+//         var name = esc(clean(it.serviceName));
+//         var link = esc(clean(it.link) || 'contact.html');
+//         var btn = esc(clean(it.buttonText) || 'Explore More');
+//         var img = imageUrl(it.image) || pickFallback('img/service-', i, 3);
+//         var img = imageUrl(it.image);   // visa services
+// var img = imageUrl(c.image);    // countries
+// var img = imageUrl(c.image);    // training
+//         var alt = esc(clean(it.alt) || clean(it.serviceName));
+//         html +=
+//             '<div class="col-lg-6 col-xl-4"><div class="service-item"><div class="service-inner">' +
+//                 '<div class="service-img"><img src="' + esc(img) + '" class="img-fluid w-100 rounded" alt="' + alt + '"></div>' +
+//                 '<div class="service-title">' +
+//                     '<div class="service-title-name">' +
+//                         '<div class="bg-primary text-center rounded p-3 mx-5 mb-4"><a href="' + link + '" class="h4 text-white mb-0">' + name + '</a></div>' +
+//                         '<a class="btn bg-light text-secondary rounded-pill py-3 px-5 mb-4" href="' + link + '">' + btn + '</a>' +
+//                     '</div>' +
+//                     '<div class="service-content pb-4">' +
+//                         '<a href="' + link + '"><h4 class="text-white mb-4 py-3">' + name + '</h4></a>' +
+//                         '<div class="px-4"><p class="mb-4">' + esc(clean(it.description)) + '</p>' +
+//                         '<a class="btn btn-primary border-secondary rounded-pill text-white py-3 px-5" href="' + link + '">' + btn + '</a></div>' +
+//                     '</div>' +
+//                 '</div>' +
+//             '</div></div></div>';
+//     });
+//     grid.innerHTML = html;
+// }
+
+// function renderStats(stats) {
+//     var row = document.getElementById('svcStatsRow');
+//     if (!row || !stats || !stats.length) return;   // keep static counters
+
+//     var html = '';
+//     stats.forEach(function (st) {
+//         html +=
+//             '<div class="col-12 col-sm-6 col-md-6 col-xl-3"><div class="counter">' +
+//                 '<div class="counter-icon"><i class="' + esc(clean(st.icon) || 'fas fa-star') + '"></i></div>' +
+//                 '<div class="counter-content"><h3>' + esc(clean(st.title)) + '</h3>' +
+//                     '<div class="d-flex align-items-center justify-content-center">' +
+//                         '<span class="counter-value" data-toggle="counter-up">' + esc(clean(st.count)) + '</span>' +
+//                         (st.showPlus ? '<h4 class="text-secondary mb-0" style="font-weight: 600; font-size: 25px;">+</h4>' : '') +
+//                     '</div>' +
+//                 '</div>' +
+//             '</div></div>';
+//     });
+//     row.innerHTML = html;
+
+//     // Re-run the counter animation on the new numbers (safe if plugin is missing)
+//     try {
+//         if (window.jQuery && jQuery.fn.counterUp) {
+//             jQuery('#svcStatsRow [data-toggle="counter-up"]').counterUp({ delay: 10, time: 2000 });
+//         }
+//     } catch (e) { /* numbers are already visible, animation is optional */ }
+// }
+
+// function renderCountries(s) {
+//     setText('svcCountriesSubtitle', s.subtitle);
+//     setText('svcCountriesHeading', s.heading);
+//     setText('svcCountriesDescription', s.description);
+//     setLink('svcCountriesBtn', s.buttonText, s.buttonLink);
+
+//     var row = document.getElementById('svcCountriesRow');
+//     var btnCol = document.getElementById('svcCountriesBtnCol');
+//     if (!row || !btnCol || !s.countries || !s.countries.length) return;   // keep static cards
+
+//     var html = '';
+//     s.countries.forEach(function (c, i) {
+//         var name = esc(clean(c.countryName));
+//         var link = esc(clean(c.link) || 'contact.html');
+//         var img = imageUrl(c.image) || pickFallback('img/country-', i, 2);
+//         var flag = imageUrl(c.flag) || clean(c.flagUrl) || '';
+//         html +=
+//             '<div class="col-lg-6 col-xl-4 mb-5 mb-lg-0" data-card><div class="country-item">' +
+//                 '<div class="rounded overflow-hidden"><img src="' + esc(img) + '" class="img-fluid w-100 rounded" alt="' + esc(clean(c.alt) || clean(c.countryName)) + '"></div>' +
+//                 (flag ? '<div class="country-flag"><img src="' + esc(flag) + '" class="img-fluid rounded-circle" style="width:90px;height:90px;object-fit:cover;" alt="' + name + ' flag"></div>' : '') +
+//                 '<div class="country-name"><a href="' + link + '" class="text-white fs-4">' + name + '</a></div>' +
+//             '</div></div>';
+//     });
+
+//     Array.prototype.forEach.call(row.querySelectorAll('[data-card]'), function (el) { el.remove(); });
+//     btnCol.insertAdjacentHTML('beforebegin', html);
+// }
+
+// function renderTraining(s) {
+//     setText('svcTrainingSubtitle', s.subtitle);
+//     setText('svcTrainingHeading', s.heading);
+//     setText('svcTrainingDescription', s.description);
+//     setLink('svcTrainingBtn', s.buttonText, s.buttonLink);
+
+//     var row = document.getElementById('svcTrainingRow');
+//     var btnCol = document.getElementById('svcTrainingBtnCol');
+//     if (!row || !btnCol || !s.courses || !s.courses.length) return;   // keep static cards
+
+//     var html = '';
+//     s.courses.forEach(function (c, i) {
+//         var name = esc(clean(c.courseName));
+//         var shortName = esc(clean(c.shortName) || clean(c.courseName).replace(/\s*coaching\s*$/i, ''));
+//         var link = esc(clean(c.link) || 'contact.html');
+//         var linkText = esc(clean(c.linkText) || 'Read More');
+//         var img = imageUrl(c.image) || pickFallback('img/training-', i, 4);
+//         html +=
+//             '<div class="col-lg-6 col-xl-3" data-card><div class="training-item">' +
+//                 '<div class="training-inner">' +
+//                     '<img src="' + esc(img) + '" class="img-fluid w-100 rounded" alt="' + esc(clean(c.alt) || clean(c.courseName)) + '">' +
+//                     '<div class="training-title-name">' +
+//                         '<a href="' + link + '" class="h4 text-white mb-0">' + shortName + '</a>' +
+//                         '<a href="' + link + '" class="h4 text-white mb-0">Coaching</a>' +
+//                     '</div>' +
+//                 '</div>' +
+//                 '<div class="training-content bg-secondary rounded-bottom p-4">' +
+//                     '<a href="' + link + '"><h4 class="text-white">' + name + '</h4></a>' +
+//                     '<p class="text-white-50">' + esc(clean(c.description)) + '</p>' +
+//                     '<a class="btn btn-secondary rounded-pill text-white p-0" href="' + link + '">' + linkText + ' <i class="fa fa-arrow-right"></i></a>' +
+//                 '</div>' +
+//             '</div></div>';
+//     });
+
+//     Array.prototype.forEach.call(row.querySelectorAll('[data-card]'), function (el) { el.remove(); });
+//     btnCol.insertAdjacentHTML('beforebegin', html);
+// }
 
 
 
@@ -696,9 +874,563 @@ function renderTraining(s) {
             console.error('Contact page load failed.', err);
         });
     }
+
     /* ------------------------------------------------------------------
-     * 7. EXPOSE + AUTO INIT
-     * ------------------------------------------------------------------ */
+ * HOME HERO CAROUSEL (works on pages that have <div id="carouselInner">)
+ * ------------------------------------------------------------------ */
+function initHeroCarousel() {
+    var inner = document.getElementById('carouselInner');
+    var indicators = document.getElementById('carouselIndicators');
+    if (!inner) return;   // not the home page
+
+    sanityFetch(QUERIES.heroCarousel).then(function (doc) {
+        if (!doc || !doc.slides) return;   // nothing in Sanity -> keep static slides
+
+        // Only active slides that have an image
+        var slides = doc.slides.filter(function (s) {
+            return s && s.isActive !== false && imageUrl(s.image);
+        });
+        if (!slides.length) return;
+
+        var slidesHtml = '';
+        var dotsHtml = '';
+
+        slides.forEach(function (s, i) {
+            var active = i === 0 ? ' active' : '';
+            var src = imageUrl(s.image);
+            var alt = clean(s.imageAlt) || clean(s.heading);
+            var link = clean(s.buttonLink) || 'contact.html';
+
+            dotsHtml += '<li data-bs-target="#carouselId" data-bs-slide-to="' + i + '"' +
+                (i === 0 ? ' class="active"' : '') + '></li>';
+
+            slidesHtml +=
+                '<div class="carousel-item' + active + '">' +
+                    '<img src="' + esc(src) + '" class="img-fluid" alt="' + esc(alt) + '">' +
+                    '<div class="carousel-caption">' +
+                        '<div class="text-center p-4" style="max-width: 900px;">' +
+                            '<h4 class="text-white text-uppercase fw-bold mb-3 mb-md-4">' + esc(clean(s.subtitle)) + '</h4>' +
+                            '<h1 class="display-1 text-capitalize text-white mb-3 mb-md-4">' + esc(clean(s.heading)) + '</h1>' +
+                            '<p class="text-white mb-4 mb-md-5 fs-5">' + esc(clean(s.description)) + '</p>' +
+                            (clean(s.buttonText)
+                                ? '<a class="btn btn-primary border-secondary rounded-pill text-white py-3 px-5" href="' + esc(link) + '">' + esc(clean(s.buttonText)) + '</a>'
+                                : '') +
+                        '</div>' +
+                    '</div>' +
+                '</div>';
+        });
+
+        inner.innerHTML = slidesHtml;
+        if (indicators) indicators.innerHTML = dotsHtml;
+
+        // Hide arrows/dots if there is only one slide
+        if (slides.length < 2) {
+            document.querySelectorAll('#carouselId .carousel-control-prev, #carouselId .carousel-control-next')
+                .forEach(function (b) { b.classList.add('d-none'); });
+            if (indicators) indicators.classList.add('d-none');
+        }
+
+        // Re-initialise Bootstrap carousel on the new slides
+        var el = document.getElementById('carouselId');
+        if (el && typeof bootstrap !== 'undefined') {
+            var existing = bootstrap.Carousel.getInstance(el);
+            if (existing) existing.dispose();
+            new bootstrap.Carousel(el, { ride: 'carousel' });
+        }
+    }).catch(function (err) {
+        console.error('Hero carousel load failed, keeping static slides.', err);
+    });
+}
+
+/* ------------------------------------------------------------------
+ * HOME ABOUT SECTION (works on pages that have <div id="homeAbout">)
+ * ------------------------------------------------------------------ */
+function initHomeAbout() {
+    if (!document.getElementById('homeAbout')) return;   // not the home page
+
+    sanityFetch(QUERIES.homeAbout).then(function (a) {
+        if (!a) return;   // nothing in Sanity
+
+        // Texts
+        setText('homeAboutSubtitle', a.subtitle);
+        setText('homeAboutHeading', a.heading);
+        setText('homeAboutDescription', a.description);
+
+        // Features (icon + title)
+        var featBox = document.getElementById('homeAboutFeatures');
+        if (featBox) {
+            featBox.innerHTML = (a.features || []).map(function (f) {
+                return '<div class="col-12 col-sm-6 d-flex align-items-center">' +
+                    '<i class="' + esc(clean(f.icon)) + ' fa-3x text-secondary"></i>' +
+                    '<h5 class="ms-4">' + esc(clean(f.title)) + '</h5>' +
+                '</div>';
+            }).join('');
+        }
+
+        // Experience box
+        if (a.experience) {
+            setText('homeAboutExpNumber', a.experience.number);
+            setText('homeAboutExpLabel', a.experience.label);
+            var expIcon = document.getElementById('homeAboutExpIcon');
+            if (expIcon && clean(a.experience.icon)) {
+                expIcon.className = clean(a.experience.icon) + ' fa-4x text-primary';
+            }
+        }
+
+        // Checklist (skips inactive items)
+        var listBox = document.getElementById('homeAboutChecklist');
+        if (listBox) {
+            listBox.innerHTML = (a.checklist || [])
+                .filter(function (c) { return c && c.isActive !== false && clean(c.text); })
+                .map(function (c) {
+                    return '<p class="text-primary h6 mb-3"><i class="fa fa-check-circle text-secondary me-2"></i> ' +
+                        esc(clean(c.text)) + '</p>';
+                }).join('');
+        }
+
+        // Contact / phone
+        if (a.contact) {
+            var raw = clean(a.contact.phoneLink || a.contact.phoneNumber);
+            var tel = 'tel:' + raw.replace(/[^\d+]/g, '');
+            ['homeAboutPhoneIconLink', 'homeAboutPhoneLink'].forEach(function (id) {
+                var el = document.getElementById(id);
+                if (el && raw) el.setAttribute('href', tel);
+            });
+            if (a.contact.phoneNumber) setText('homeAboutPhoneLink', 'Call: ' + clean(a.contact.phoneNumber));
+            setText('homeAboutQuestion', a.contact.questionText);
+            var phIcon = document.getElementById('homeAboutPhoneIcon');
+            if (phIcon && clean(a.contact.icon)) {
+                phIcon.className = clean(a.contact.icon) + ' text-primary fa-3x';
+            }
+        }
+
+        // Images
+        var imgs = a.images || {};
+        var img1 = document.getElementById('homeAboutImg1');
+        var img2 = document.getElementById('homeAboutImg2');
+
+        // Build CDN URLs from the Sanity image references
+        var img1Url = imageUrl(imgs.firstImage);    // https://cdn.sanity.io/images/e0m6havz/production/26f416cc...-500x250.png
+        var img2Url = imageUrl(imgs.secondImage);   // empty if secondImage is not uploaded in Sanity
+
+        console.log('About image URLs:', img1Url, img2Url);   // check in browser console (F12)
+
+        if (img1 && img1Url) {
+            img1.src = img1Url;
+            img1.alt = clean(imgs.firstImageAlt);
+            img1.classList.remove('d-none');
+        }
+        if (img2 && img2Url) {
+            img2.src = img2Url;
+            img2.alt = clean(imgs.secondImageAlt);
+            img2.classList.remove('d-none');
+        }
+    }).catch(function (err) {
+        console.error('Home about load failed.', err);
+    });
+}
+
+/* ------------------------------------------------------------------
+ * HOME COUNTERS (works on pages that have <div id="homeCounterRow">)
+ * ------------------------------------------------------------------ */
+function initHomeCounters() {
+    var row = document.getElementById('homeCounterRow');
+    if (!row) return;   // not the home page
+
+    sanityFetch(QUERIES.homeCounters).then(function (doc) {
+        if (!doc || !doc.counters || !doc.counters.length) return;
+
+        // Sort by displayOrder (stable)
+        var counters = doc.counters
+            .map(function (c, idx) { c.idx = idx; return c; })
+            .sort(function (a, b) {
+                var ao = typeof a.displayOrder === 'number' ? a.displayOrder : 9999;
+                var bo = typeof b.displayOrder === 'number' ? b.displayOrder : 9999;
+                return (ao - bo) || (a.idx - b.idx);
+            });
+
+        var html = '';
+        counters.forEach(function (c) {
+            var delay = clean(c.animationDelay);
+            html +=
+                '<div class="col-12 col-sm-6 col-md-6 col-xl-3 wow fadeInUp"' +
+                    (delay ? ' data-wow-delay="' + esc(delay) + '"' : '') + '>' +
+                    '<div class="counter">' +
+                        '<div class="counter-icon"><i class="' + esc(clean(c.icon)) + '"></i></div>' +
+                        '<div class="counter-content">' +
+                            '<h3>' + esc(clean(c.title)) + '</h3>' +
+                            '<div class="d-flex align-items-center justify-content-center">' +
+                                '<span class="counter-value" data-toggle="counter-up">' + esc(c.value) + '</span>' +
+                                (clean(c.suffix)
+                                    ? '<h4 class="text-secondary mb-0" style="font-weight: 600; font-size: 25px;">' + esc(clean(c.suffix)) + '</h4>'
+                                    : '') +
+                            '</div>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>';
+        });
+        row.innerHTML = html;
+
+        // Run the count-up animation on the new numbers (safe if plugin is missing)
+        try {
+            if (window.jQuery && jQuery.fn.counterUp) {
+                jQuery('#homeCounterRow [data-toggle="counter-up"]').counterUp({ delay: 10, time: 2000 });
+            }
+        } catch (e) { /* numbers are already visible, animation is optional */ }
+
+        // Make the new .wow elements animate (safe if WOW is missing)
+        try {
+            if (typeof WOW !== 'undefined') new WOW({ live: false }).init();
+        } catch (e) { /* animation is optional */ }
+    }).catch(function (err) {
+        console.error('Home counters load failed.', err);
+    });
+}
+
+
+/* ------------------------------------------------------------------
+ * HOME CTA BANNER (works on pages that have <div id="homeCta">)
+ * ------------------------------------------------------------------ */
+function initHomeCta() {
+    if (!document.getElementById('homeCta')) return;   // not the home page
+
+    sanityFetch(QUERIES.homeCta).then(function (c) {
+        if (!c) return;   // nothing in Sanity
+
+        // Texts
+        setText('homeCtaSubtitle', c.subtitle);
+        setText('homeCtaHeading', c.heading);
+        setText('homeCtaDescription', c.description);
+
+        // Consultation button (icon + text + link)
+        var cb = c.consultationButton;
+        var consult = document.getElementById('homeCtaConsult');
+        if (consult && cb && clean(cb.text)) {
+            var cIcon = clean(cb.icon) ? '<i class="' + esc(clean(cb.icon)) + ' me-2"></i>' : '';
+            consult.innerHTML = cIcon + esc(clean(cb.text));
+            consult.setAttribute('href', clean(cb.link) || 'contact.html');
+            consult.classList.remove('d-none');
+        }
+
+        // Call button (icon + text + tel link)
+        var cl = c.callButton;
+        var call = document.getElementById('homeCtaCall');
+        if (call && cl && clean(cl.text)) {
+            var pIcon = clean(cl.icon) ? '<i class="' + esc(clean(cl.icon)) + ' me-2"></i>' : '';
+            call.innerHTML = pIcon + esc(clean(cl.text));
+            if (clean(cl.phoneNumber)) {
+                call.setAttribute('href', 'tel:' + clean(cl.phoneNumber).replace(/[^\d+]/g, ''));
+            }
+            call.classList.remove('d-none');
+        }
+    }).catch(function (err) {
+        console.error('Home CTA load failed.', err);
+    });
+}
+
+/* ------------------------------------------------------------------
+ * HOME COUNTRIES (works on pages that have <div id="homeCountriesRow">)
+ * ------------------------------------------------------------------ */
+function initHomeCountries() {
+    var row = document.getElementById('homeCountriesRow');
+    var btnCol = document.getElementById('homeCountriesBtnCol');
+    if (!row || !btnCol) return;   // not the home page
+
+    sanityFetch(QUERIES.homeCountries).then(function (doc) {
+        if (!doc) return;   // nothing in Sanity
+
+        // Header texts
+        setText('homeCountriesSubtitle', doc.subtitle);
+        setText('homeCountriesHeading', doc.heading);
+        setText('homeCountriesDescription', doc.description);
+
+        // Bottom button
+        var btn = document.getElementById('homeCountriesBtn');
+        if (btn && clean(doc.bottomButtonText)) {
+            btn.textContent = clean(doc.bottomButtonText);
+            btn.setAttribute('href', clean(doc.bottomButtonLink) || 'contact.html');
+            btn.classList.remove('d-none');
+        }
+
+        // Active countries, sorted by displayOrder (stable)
+        var countries = (doc.countries || [])
+            .filter(function (c) { return c && c.isActive !== false && clean(c.countryName); })
+            .map(function (c, idx) { c.idx = idx; return c; })
+            .sort(function (a, b) {
+                var ao = typeof a.displayOrder === 'number' ? a.displayOrder : 9999;
+                var bo = typeof b.displayOrder === 'number' ? b.displayOrder : 9999;
+                return (ao - bo) || (a.idx - b.idx);
+            });
+
+        var html = '';
+        countries.forEach(function (c, i) {
+            var name = clean(c.countryName);
+            var link = clean(c.link) || 'contact.html';
+            var bg = c.bgUrl || imageUrl(c.backgroundImage);
+            var flag = c.flagUrl || imageUrl(c.flagImage);
+            var delay = (0.1 + i * 0.2).toFixed(1) + 's';
+
+            console.log(name + ' image URLs:', bg, flag);   // remove once working
+
+            html +=
+                '<div class="col-lg-6 col-xl-4 mb-5 mb-lg-0 wow fadeInUp" data-wow-delay="' + delay + '" data-card>' +
+                    '<div class="country-item">' +
+                        (bg
+                            ? '<div class="rounded overflow-hidden"><img src="' + esc(bg) + '" class="img-fluid w-100 rounded" alt="' + esc(name) + ' immigration and visa services"></div>'
+                            : '') +
+                        (flag
+                            ? '<div class="country-flag"><img src="' + esc(flag) + '" class="img-fluid rounded-circle" style="width:90px;height:90px;object-fit:cover;" alt="' + esc(name) + ' flag"></div>'
+                            : '') +
+                        '<div class="country-name"><a href="' + esc(link) + '" class="text-white fs-4">' + esc(name) + '</a></div>' +
+                    '</div>' +
+                '</div>';
+        });
+
+        // Remove any old cards, then insert the new ones before the button column
+        Array.prototype.forEach.call(row.querySelectorAll('[data-card]'), function (el) { el.remove(); });
+        btnCol.insertAdjacentHTML('beforebegin', html);
+
+        // Make the new .wow elements animate (safe if WOW is missing)
+        try {
+            if (typeof WOW !== 'undefined') new WOW({ live: false }).init();
+        } catch (e) { /* animation is optional */ }
+    }).catch(function (err) {
+        console.error('Home countries load failed.', err);
+    });
+}
+
+
+/* ------------------------------------------------------------------
+ * HOME WHY CHOOSE US (works on pages that have <div id="homeWhyRow">)
+ * ------------------------------------------------------------------ */
+function initHomeWhyUs() {
+    var row = document.getElementById('homeWhyRow');
+    var btnCol = document.getElementById('homeWhyBtnCol');
+    if (!row || !btnCol) return;   // not the home page
+
+    sanityFetch(QUERIES.homeWhyUs).then(function (doc) {
+        if (!doc) return;   // nothing in Sanity
+
+        // Header texts
+        setText('homeWhySubtitle', doc.subtitle);
+        setText('homeWhyHeading', doc.heading);
+        setText('homeWhyDescription', doc.description);
+
+        // Bottom button
+        var btn = document.getElementById('homeWhyBtn');
+        if (btn && clean(doc.bottomButtonText)) {
+            btn.textContent = clean(doc.bottomButtonText);
+            btn.setAttribute('href', clean(doc.bottomButtonLink) || 'contact.html');
+            btn.classList.remove('d-none');
+        }
+
+        // Active features, sorted by displayOrder (stable)
+        var features = (doc.features || [])
+            .filter(function (f) { return f && f.isActive !== false && clean(f.title); })
+            .map(function (f, idx) { f.idx = idx; return f; })
+            .sort(function (a, b) {
+                var ao = typeof a.displayOrder === 'number' ? a.displayOrder : 9999;
+                var bo = typeof b.displayOrder === 'number' ? b.displayOrder : 9999;
+                return (ao - bo) || (a.idx - b.idx);
+            });
+
+        var html = '';
+        features.forEach(function (f, i) {
+            var delay = (0.1 + i * 0.2).toFixed(1) + 's';
+            var link = clean(f.link) || 'contact.html';
+            var btnText = clean(f.buttonText);
+
+            html +=
+                '<div class="col-md-6 col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="' + delay + '" data-card>' +
+                    '<div class="feature-item text-center p-4">' +
+                        '<div class="feature-icon p-3 mb-4">' +
+                            '<i class="' + esc(clean(f.icon)) + ' fa-4x text-primary"></i>' +
+                        '</div>' +
+                        '<div class="feature-content d-flex flex-column">' +
+                            '<h5 class="mb-3">' + esc(clean(f.title)) + '</h5>' +
+                            '<p class="mb-3">' + esc(clean(f.description)) + '</p>' +
+                            (btnText
+                                ? '<a class="btn btn-secondary rounded-pill" href="' + esc(link) + '">' + esc(btnText) + '<i class="fas fa-arrow-right ms-2"></i></a>'
+                                : '') +
+                        '</div>' +
+                    '</div>' +
+                '</div>';
+        });
+
+        // Remove any old cards, then insert the new ones before the button column
+        Array.prototype.forEach.call(row.querySelectorAll('[data-card]'), function (el) { el.remove(); });
+        btnCol.insertAdjacentHTML('beforebegin', html);
+
+        // Make the new .wow elements animate (safe if WOW is missing)
+        try {
+            if (typeof WOW !== 'undefined') new WOW({ live: false }).init();
+        } catch (e) { /* animation is optional */ }
+    }).catch(function (err) {
+        console.error('Home why-choose-us load failed.', err);
+    });
+}
+
+/* ------------------------------------------------------------------
+ * HOME TRAINING (works on pages that have <div id="homeTrainingRow">)
+ * ------------------------------------------------------------------ */
+function initHomeTraining() {
+    var row = document.getElementById('homeTrainingRow');
+    var btnCol = document.getElementById('homeTrainingBtnCol');
+    if (!row || !btnCol) return;   // not the home page
+
+    sanityFetch(QUERIES.homeTraining).then(function (doc) {
+        if (!doc) return;   // nothing in Sanity
+
+        // Header texts
+        setText('homeTrainingSubtitle', doc.subtitle);
+        setText('homeTrainingHeading', doc.heading);
+        setText('homeTrainingDescription', doc.description);
+
+        // Bottom button
+        var btn = document.getElementById('homeTrainingBtn');
+        if (btn && clean(doc.bottomButtonText)) {
+            btn.textContent = clean(doc.bottomButtonText);
+            btn.setAttribute('href', clean(doc.bottomButtonLink) || 'contact.html');
+            btn.classList.remove('d-none');
+        }
+
+        // Active courses, sorted by displayOrder (stable)
+        var courses = (doc.trainings || [])
+            .filter(function (t) { return t && t.isActive !== false && clean(t.title); })
+            .map(function (t, idx) { t.idx = idx; return t; })
+            .sort(function (a, b) {
+                var ao = typeof a.displayOrder === 'number' ? a.displayOrder : 9999;
+                var bo = typeof b.displayOrder === 'number' ? b.displayOrder : 9999;
+                return (ao - bo) || (a.idx - b.idx);
+            });
+
+        var html = '';
+        courses.forEach(function (t, i) {
+            var title = clean(t.title);
+            // "IELTS Coaching" -> "IELTS" (first line of the image label)
+            var shortName = title.replace(/\s*coaching\s*$/i, '');
+            var link = clean(t.link) || 'contact.html';
+            var btnText = clean(t.buttonText);
+            var src = t.imageUrl || imageUrl(t.image);
+            var delay = (0.1 + i * 0.2).toFixed(1) + 's';
+
+            console.log(title + ' image URL:', src);   // remove once working
+
+            html +=
+                '<div class="col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="' + delay + '" data-card>' +
+                    '<div class="training-item">' +
+                        '<div class="training-inner">' +
+                            (src
+                                ? '<img src="' + esc(src) + '" class="img-fluid w-100 rounded" alt="' + esc(title) + '">'
+                                : '') +
+                            '<div class="training-title-name">' +
+                                '<a href="' + esc(link) + '" class="h4 text-white mb-0">' + esc(shortName) + '</a>' +
+                                '<a href="' + esc(link) + '" class="h4 text-white mb-0">Coaching</a>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="training-content bg-secondary rounded-bottom p-4">' +
+                            '<a href="' + esc(link) + '"><h4 class="text-white">' + esc(title) + '</h4></a>' +
+                            '<p class="text-white-50">' + esc(clean(t.description)) + '</p>' +
+                            (btnText
+                                ? '<a class="btn btn-secondary rounded-pill text-white p-0" href="' + esc(link) + '">' + esc(btnText) + ' <i class="fa fa-arrow-right"></i></a>'
+                                : '') +
+                        '</div>' +
+                    '</div>' +
+                '</div>';
+        });
+
+        // Remove any old cards, then insert the new ones before the button column
+        Array.prototype.forEach.call(row.querySelectorAll('[data-card]'), function (el) { el.remove(); });
+        btnCol.insertAdjacentHTML('beforebegin', html);
+
+        // Make the new .wow elements animate (safe if WOW is missing)
+        try {
+            if (typeof WOW !== 'undefined') new WOW({ live: false }).init();
+        } catch (e) { /* animation is optional */ }
+    }).catch(function (err) {
+        console.error('Home training load failed.', err);
+    });
+}
+
+/* ------------------------------------------------------------------
+ * HOME UK VISA SERVICES (works on pages that have <div id="homeServicesRow">)
+ * ------------------------------------------------------------------ */
+function initHomeServices() {
+    var row = document.getElementById('homeServicesRow');
+    if (!row) return;   // not the home page
+
+    sanityFetch(QUERIES.homeServices).then(function (doc) {
+        if (!doc) return;   // nothing in Sanity
+
+        // Header texts
+        setText('homeServicesSubtitle', doc.subtitle);
+        setText('homeServicesHeading', doc.heading);
+        setText('homeServicesDescription', doc.description);
+
+        // Active services, sorted by displayOrder (stable)
+        var services = (doc.services || [])
+            .filter(function (s) { return s && s.isActive !== false && clean(s.title); })
+            .map(function (s, idx) { s.idx = idx; return s; })
+            .sort(function (a, b) {
+                var ao = typeof a.displayOrder === 'number' ? a.displayOrder : 9999;
+                var bo = typeof b.displayOrder === 'number' ? b.displayOrder : 9999;
+                return (ao - bo) || (a.idx - b.idx);
+            });
+
+        var html = '';
+        services.forEach(function (s, i) {
+            var title = clean(s.title);
+            var link = clean(s.link) || 'contact.html';
+            var btnText = clean(s.buttonText);
+            var src = s.imageUrl || imageUrl(s.image);
+            var delay = ((i % 3) * 0.2 + 0.1).toFixed(1) + 's';   // 0.1s, 0.3s, 0.5s per row
+
+            console.log(title + ' image URL:', src);   // remove once working
+
+            html +=
+                '<div class="col-lg-6 col-xl-4 wow fadeInUp" data-wow-delay="' + delay + '">' +
+                    '<div class="service-item"><div class="service-inner">' +
+                        '<div class="service-img">' +
+                            (src
+                                ? '<img src="' + esc(src) + '" class="img-fluid w-100 rounded" alt="' + esc(title) + ' guidance">'
+                                : '') +
+                        '</div>' +
+                        '<div class="service-title">' +
+                            '<div class="service-title-name">' +
+                                '<div class="bg-primary text-center rounded p-3 mx-5 mb-4">' +
+                                    '<a href="' + esc(link) + '" class="h4 text-white mb-0">' + esc(title) + '</a>' +
+                                '</div>' +
+                                (btnText
+                                    ? '<a class="btn bg-light text-secondary rounded-pill py-3 px-5 mb-4" href="' + esc(link) + '">' + esc(btnText) + '</a>'
+                                    : '') +
+                            '</div>' +
+                            '<div class="service-content pb-4">' +
+                                '<a href="' + esc(link) + '"><h4 class="text-white mb-4 py-3">' + esc(title) + '</h4></a>' +
+                                '<div class="px-4">' +
+                                    '<p class="mb-4">' + esc(clean(s.description)) + '</p>' +
+                                    (btnText
+                                        ? '<a class="btn btn-primary border-secondary rounded-pill text-white py-3 px-5" href="' + esc(link) + '">' + esc(btnText) + '</a>'
+                                        : '') +
+                                '</div>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div></div>' +
+                '</div>';
+        });
+
+        row.innerHTML = html;
+
+        // Make the new .wow elements animate (safe if WOW is missing)
+        try {
+            if (typeof WOW !== 'undefined') new WOW({ live: false }).init();
+        } catch (e) { /* animation is optional */ }
+    }).catch(function (err) {
+        console.error('Home services load failed.', err);
+    });
+}
+// ---------------------------------------------------------
+    //  * 7. EXPOSE + AUTO INIT
+
     window.RootsSanity = {
         config: SANITY,
         fetch: sanityFetch,
@@ -711,8 +1443,16 @@ function renderTraining(s) {
         initFooter();
         initAbout();
          initServicesPage(); 
-             initTopbar();
-                initContactPage();
+         initTopbar();
+        initContactPage();
+        initHeroCarousel(); 
+         initHomeAbout(); 
+         initHomeCounters(); 
+          initHomeCta(); 
+        initHomeCountries();   // NEW
+        initHomeWhyUs(); 
+        initHomeTraining();
+          initHomeServices();
         // add future inits here, e.g. initTestimonials(); initServices();
     });
 })();
