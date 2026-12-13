@@ -1428,6 +1428,135 @@ function initHomeServices() {
         console.error('Home services load failed.', err);
     });
 }
+
+
+/* ------------------------------------------------------------------
+ * STUDENT VISA PAGE
+ * Paste inside sanityapi.js, ABOVE "EXPOSE + AUTO INIT"
+ * (it must stay inside the (function () { ... })(); wrapper).
+ * ------------------------------------------------------------------ */
+function initStudentVisa() {
+    var faqBox = document.getElementById('studentVisaFaq');
+    if (!faqBox) return;   // not the student visa page
+
+    var query = '*[_type == "studentVisa" && isActive != false][0]{ ..., "imageUrl": image.asset->url }';
+
+    // set text only when both the element and the value exist
+    function put(root, selector, value) {
+        var el = root && root.querySelector(selector);
+        if (el && value) el.textContent = clean(value);
+    }
+    // replace HTML only when Sanity has items (otherwise static content stays)
+    function fill(el, items, template) {
+        if (el && items && items.length) el.innerHTML = items.map(template).join('');
+    }
+
+    sanityFetch(query).then(function (d) {
+        if (!d) return;
+
+        /* 1. Intro */
+        var intro = document.querySelector('.about-page');
+        if (intro) {
+            put(intro, 'h5.sub-title', d.subtitle);
+            put(intro, 'h2', d.heading);
+            put(intro, 'a.btn', d.ctaButtonText);
+
+            var ps = intro.querySelectorAll('.col-xl-7 p');
+            var para = function (label, text) {
+                return '<strong class="text-primary">' + label + '</strong> ' + esc(clean(text));
+            };
+            if (ps[0] && d.description) ps[0].textContent = clean(d.description);
+            if (ps[1] && d.whoItIsFor) ps[1].innerHTML = para('Who it is for.', d.whoItIsFor);
+            if (ps[2] && d.howWeHelp) ps[2].innerHTML = para('How we help.', d.howWeHelp);
+            if (ps[3] && d.tagline) {
+                var label = 'Your Dream. Our Support.';
+                ps[3].innerHTML = para(label, d.tagline.replace(label, ''));
+            }
+
+            var img = intro.querySelector('.about-images img');
+            var src = d.imageUrl || imageUrl(d.image);
+            if (img && src) img.src = src;
+            if (img && d.imageAlt) img.alt = clean(d.imageAlt);
+        }
+
+        /* 2. What we offer */
+        var offer = document.querySelector('.features');
+        if (offer) {
+            put(offer, 'h5.sub-title', d.offerSubtitle);
+            put(offer, '.section-title h1', d.offerHeading);
+            put(offer, '.section-title p', d.offerDescription);
+            fill(offer.querySelector('.row.g-4'), d.offers, function (o) {
+                return '<div class="col-md-6 col-lg-6 col-xl-3"><div class="feature-item text-center p-4">' +
+                    '<div class="feature-icon p-3 mb-4"><i class="' + esc(o.icon) + ' fa-4x text-primary"></i></div>' +
+                    '<div class="feature-content d-flex flex-column"><h5 class="mb-3">' + esc(o.title) + '</h5>' +
+                    '<p class="mb-3">' + esc(o.description) + '</p></div></div></div>';
+            });
+        }
+
+        /* 3. Counters */
+        fill(document.querySelector('.counter-facts .row'), d.counters, function (c) {
+            return '<div class="col-12 col-sm-6 col-md-6 col-xl-3"><div class="counter">' +
+                '<div class="counter-icon"><i class="' + esc(c.icon) + '"></i></div>' +
+                '<div class="counter-content"><h3>' + esc(c.title) + '</h3>' +
+                '<div class="d-flex align-items-center justify-content-center">' +
+                '<span class="counter-value">' + esc(c.number) + '</span>' +
+                '<h4 class="text-secondary mb-0" style="font-weight:600;font-size:25px;">' + esc(c.suffix) + '</h4>' +
+                '</div></div></div></div>';
+        });
+
+        /* 4. Process (split into two columns) */
+        var proc = document.querySelector('.service');
+        if (proc) {
+            put(proc, 'h5.sub-title', d.processSubtitle);
+            put(proc, '.section-title h1', d.processHeading);
+            put(proc, '.section-title p', d.processDescription);
+
+            var steps = d.processSteps || [];
+            var half = Math.ceil(steps.length / 2);
+            fill(proc.querySelector('.row.g-4'), steps.length ? [steps.slice(0, half), steps.slice(half)] : [], function (column) {
+                return '<div class="col-lg-6">' + column.map(function (s) {
+                    return '<div class="d-flex border-bottom mb-4 pb-4">' +
+                        '<i class="' + esc(s.icon) + ' fa-3x text-primary bg-light p-3 rounded"></i>' +
+                        '<div class="ps-3"><h5>' + esc(s.title) + '</h5>' +
+                        '<p class="mb-0">' + esc(s.description) + '</p></div></div>';
+                }).join('') + '</div>';
+            });
+        }
+
+        /* 5. Documents + FAQs */
+        var cols = faqBox.closest('.about-section').querySelectorAll('.col-xl-6');
+        put(cols[0], 'h5.sub-title', d.documentSubtitle);
+        put(cols[0], 'h2', d.documentHeading);
+        put(cols[0], 'p.mb-4', d.documentDescription);
+        put(cols[0], 'p.small', d.documentNote);
+        fill(cols[0] && cols[0].querySelector('div.mb-4'), d.documents, function (doc) {
+            return '<p class="text-primary h6 mb-3"><i class="fa fa-check-circle text-secondary me-2"></i> ' +
+                esc(doc.title) + '</p>';
+        });
+
+        put(cols[1], 'h5.sub-title', d.faqSubtitle);
+        put(cols[1], 'h2.display-5', d.faqHeading);
+        fill(faqBox, d.faqs, function (f, i) {
+            var id = 'faq' + (i + 1);
+            return '<div class="accordion-item"><h2 class="accordion-header">' +
+                '<button class="accordion-button' + (i ? ' collapsed' : '') + '" type="button" data-bs-toggle="collapse" ' +
+                'data-bs-target="#' + id + '" aria-expanded="' + (i === 0) + '">' + esc(f.question) + '</button></h2>' +
+                '<div id="' + id + '" class="accordion-collapse collapse' + (i ? '' : ' show') + '" data-bs-parent="#studentVisaFaq">' +
+                '<div class="accordion-body">' + esc(f.answer) + '</div></div></div>';
+        });
+
+        /* 6. Bottom CTA banner */
+        var cta = document.querySelector('.cta-banner');
+        if (cta) {
+            put(cta, 'h5.cta-tag', d.ctaTagline);
+            put(cta, 'h1', d.ctaHeading);
+            put(cta, 'p', d.ctaDescription);
+            put(cta, 'a.btn', d.ctaButtonText);
+        }
+    }).catch(function (err) {
+        console.error('Student visa load failed, keeping static content.', err);
+    });
+}
 // ---------------------------------------------------------
     //  * 7. EXPOSE + AUTO INIT
 
@@ -1453,6 +1582,7 @@ function initHomeServices() {
         initHomeWhyUs(); 
         initHomeTraining();
           initHomeServices();
+          initStudentVisa();
         // add future inits here, e.g. initTestimonials(); initServices();
     });
 })();
